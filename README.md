@@ -28,9 +28,17 @@ Desarrollar una plataforma funcional, intuitiva, responsive y accesible, aplican
 - Validación de datos.
 - Cargos administrativos y docentes.
 
+### Gestión de asignaturas
+
+- Creación, consulta, actualización y eliminación de asignaturas.
+- Datos de cada asignatura: código, nombre, descripción y número de créditos.
+- Validación de código único y de créditos como número entero mayor que cero.
+- Protección contra la eliminación de asignaturas que tienen exámenes asociados.
+
 ### Gestión de exámenes
 
 - Creación, consulta, actualización y eliminación de exámenes.
+- Asociación obligatoria de una asignatura a cada examen, en los formularios de creación y edición.
 - Configuración del tiempo de duración.
 - Configuración del porcentaje mínimo de aprobación.
 - Registro y eliminación de preguntas.
@@ -40,7 +48,7 @@ Desarrollar una plataforma funcional, intuitiva, responsive y accesible, aplican
 ### Resolución de exámenes
 
 - Acceso público sin autenticación.
-- Consulta de exámenes disponibles.
+- Consulta de exámenes disponibles con su asignatura.
 - Registro de identificación y nombre del estudiante.
 - Selección de respuestas.
 - Temporizador en tiempo real.
@@ -77,12 +85,14 @@ ProyectoAcmeschool_JavaScript_GonzalezYurly/
 │   │   ├── inicio-aplicacion.js
 │   │   ├── inicio-sesion.js
 │   │   ├── gestion-usuarios.js
+│   │   ├── gestion-asignaturas.js
 │   │   ├── gestion-examenes.js
 │   │   └── gestion-resultados.js
 │   ├── modulos/
 │   │   └── resolver-examen.js
 │   ├── servicios/
 │   │   ├── usuarios.js
+│   │   ├── asignaturas.js
 │   │   ├── examenes.js
 │   │   └── resultados.js
 │   └── principal.js
@@ -119,7 +129,8 @@ Las claves utilizadas son:
 |---|---|
 | usuarios | Usuarios registrados |
 | sesion | Sesión del usuario autenticado |
-| examenes | Exámenes, preguntas y respuestas |
+| asignaturas | Asignaturas registradas |
+| examenes | Exámenes, preguntas, respuestas y código de la asignatura asociada |
 | resultados | Resultados de los estudiantes |
 
 Los datos permanecen almacenados en el navegador después de recargar la página.

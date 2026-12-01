@@ -50,6 +50,7 @@ a {
 .tarjeta-sesion,
 .tarjeta-usuarios,
 .tarjeta-examenes,
+.tarjeta-asignaturas,
 .tarjeta-resolver {
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
@@ -78,6 +79,7 @@ textarea:hover {
 .contenedor-sesion,
 .gestion-usuarios,
 .gestion-examenes,
+.gestion-asignaturas,
 .resolver-examen {
     animation: aparecer 0.5s ease;
 }

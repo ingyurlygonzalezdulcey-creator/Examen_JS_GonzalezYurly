@@ -35,6 +35,9 @@ class NavegacionAplicacion extends HTMLElement {
                             <a href="#" data-vista="usuarios">Usuarios</a>
                         </li>
                         <li>
+                            <a href="#" data-vista="asignaturas">Asignaturas</a>
+                        </li>
+                        <li>
                             <a href="#" data-vista="examenes">Exámenes</a>
                         </li>
                         <li>
@@ -99,12 +102,13 @@ class NavegacionAplicacion extends HTMLElement {
             inicio: "inicio-aplicacion",
             sesion: "inicio-sesion",
             usuarios: "gestion-usuarios",
+            asignaturas: "gestion-asignaturas",
             examenes: "gestion-examenes",
             resultados: "gestion-resultados",
             resolver: "resolver-examen"
         };
         // Proteger los módulos privados
-        if (!sesion && ["usuarios", "examenes", "resultados"].includes(vista)) {
+        if (!sesion && ["usuarios", "asignaturas", "examenes", "resultados"].includes(vista)) {
             vista = "sesion";
         }
         // Evitar mostrar el formulario si existe una sesión

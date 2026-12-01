@@ -6,11 +6,23 @@ import {
     obtenerExamenes,
     guardarExamenes
 } from "../servicios/examenes.js";
+import {
+    obtenerAsignaturas,
+    buscarAsignatura
+} from "../servicios/asignaturas.js";
 class GestionExamenes extends HTMLElement {
     connectedCallback() {
         this.actualizarVista();
         window.addEventListener("sesion-actualizada", () => {
             this.actualizarVista();
+        });
+        // Mantener las asignaturas sincronizadas con su módulo
+        window.addEventListener("asignaturas-actualizadas", () => {
+            if (!this.querySelector("#formulario-examenes")) {
+                return;
+            }
+            this.cargarAsignaturasEnSelector();
+            this.mostrarExamenes();
         });
     }
     actualizarVista() {
@@ -34,6 +46,8 @@ class GestionExamenes extends HTMLElement {
                             <input type="text" id="codigo-examen" required>
                             <label for="titulo-examen">Título del examen</label>
                             <input type="text" id="titulo-examen" required>
+                            <label for="asignatura-examen">Asignatura</label>
+                            <select id="asignatura-examen" required></select>
                             <label for="duracion-examen">Duración en minutos</label>
                             <input type="number" id="duracion-examen" min="1" required>
                             <label for="porcentaje-examen">Porcentaje mínimo para aprobar</label>
@@ -91,6 +105,7 @@ class GestionExamenes extends HTMLElement {
                                 <tr>
                                     <th>Código</th>
                                     <th>Título</th>
+                                    <th>Asignatura</th>
                                     <th>Duración</th>
                                     <th>Porcentaje</th>
                                     <th>Acciones</th>
@@ -115,6 +130,8 @@ class GestionExamenes extends HTMLElement {
             this.querySelector("#boton-guardar-examen").textContent = "Guardar examen";
             botonCancelar.style.display = "none";
         });
+        // Cargar asignaturas en el formulario
+        this.cargarAsignaturasEnSelector();
         // Mostrar exámenes registrados
         this.mostrarExamenes();
         // Cargar exámenes en el selector
@@ -129,6 +146,28 @@ class GestionExamenes extends HTMLElement {
         botonAgregarPregunta.addEventListener("click", () => {
             this.agregarPregunta();
         });
+    }
+    // Cargar las asignaturas en el selector del formulario
+    cargarAsignaturasEnSelector() {
+        const selector = this.querySelector("#asignatura-examen");
+        const seleccionActual = selector.value;
+        const asignaturas = obtenerAsignaturas();
+        const textoInicial = asignaturas.length > 0
+            ? "Selecciona una asignatura"
+            : "Primero registra una asignatura";
+        selector.innerHTML = "";
+        selector.append(new Option(textoInicial, ""));
+        asignaturas.forEach((asignatura) => {
+            selector.append(new Option(
+                `${asignatura.codigo} - ${asignatura.nombre}`,
+                asignatura.codigo
+            ));
+        });
+        // Conservar la selección si la asignatura sigue existiendo
+        const sigueExistiendo = asignaturas.some((asignatura) => {
+            return asignatura.codigo === seleccionActual;
+        });
+        selector.value = sigueExistiendo ? seleccionActual : "";
     }
     // Cargar los exámenes en el selector
     cargarExamenesEnSelector() {
@@ -265,9 +304,15 @@ class GestionExamenes extends HTMLElement {
     registrarExamen(evento) {
         evento.preventDefault();
         const codigo = this.querySelector("#codigo-examen").value.trim();
+        const asignatura = this.querySelector("#asignatura-examen").value;
+        // Verificar que la asignatura seleccionada exista
+        if (!buscarAsignatura(asignatura)) {
+            alert("Selecciona una asignatura válida para el examen.");
+            return;
+        }
         // Comprobar si se está editando un examen
         if (this.querySelector("#codigo-examen").disabled) {
-            this.actualizarExamen(codigo);
+            this.actualizarExamen(codigo, asignatura);
             return;
         }
         const titulo = this.querySelector("#titulo-examen").value.trim();
@@ -284,6 +329,7 @@ class GestionExamenes extends HTMLElement {
             const nuevoExamen = {
                 codigo: codigo,
                 titulo: titulo,
+                asignatura: asignatura,
                 duracion: duracion,
                 porcentaje: porcentaje,
                 descripcion: descripcion,
@@ -300,13 +346,18 @@ class GestionExamenes extends HTMLElement {
     // Mostrar exámenes registrados
     mostrarExamenes() {
         const examenes = obtenerExamenes();
+        const asignaturas = obtenerAsignaturas();
         const lista = this.querySelector("#lista-examenes");
         lista.innerHTML = "";
         examenes.forEach((examen) => {
+            const asignatura = asignaturas.find((registrada) => {
+                return registrada.codigo === examen.asignatura;
+            });
             lista.innerHTML += `
                 <tr>
                     <td>${examen.codigo}</td>
                     <td>${examen.titulo}</td>
+                    <td>${asignatura ? asignatura.nombre : "Sin asignatura"}</td>
                     <td>${examen.duracion} minutos</td>
                     <td>${examen.porcentaje}%</td>
                     <td>
@@ -352,6 +403,9 @@ class GestionExamenes extends HTMLElement {
         if (examenEncontrado) {
             this.querySelector("#codigo-examen").value = examenEncontrado.codigo;
             this.querySelector("#titulo-examen").value = examenEncontrado.titulo;
+            // Los exámenes antiguos pueden no tener asignatura
+            this.querySelector("#asignatura-examen").value =
+                buscarAsignatura(examenEncontrado.asignatura) ? examenEncontrado.asignatura : "";
             this.querySelector("#duracion-examen").value = examenEncontrado.duracion;
             this.querySelector("#porcentaje-examen").value = examenEncontrado.porcentaje;
             this.querySelector("#descripcion-examen").value = examenEncontrado.descripcion;
@@ -361,7 +415,7 @@ class GestionExamenes extends HTMLElement {
         }
     }
     // Actualizar examen
-    actualizarExamen(codigo) {
+    actualizarExamen(codigo, asignatura) {
         let examenes = obtenerExamenes();
         const titulo = this.querySelector("#titulo-examen").value.trim();
         const duracion = Number(this.querySelector("#duracion-examen").value);
@@ -372,6 +426,7 @@ class GestionExamenes extends HTMLElement {
                 return {
                     ...examen,
                     titulo: titulo,
+                    asignatura: asignatura,
                     duracion: duracion,
                     porcentaje: porcentaje,
                     descripcion: descripcion

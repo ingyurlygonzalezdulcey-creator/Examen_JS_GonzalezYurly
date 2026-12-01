@@ -238,59 +238,73 @@
     background-color: #b91c1c;
     transform: translateY(-2px);
 }
-/* Gestión de exámenes */
-.gestion-examenes {
+/* Gestión de exámenes y asignaturas */
+.gestion-examenes,
+.gestion-asignaturas {
     padding: 40px;
 }
-.contenido-examenes {
+.contenido-examenes,
+.contenido-asignaturas {
     max-width: 1200px;
     margin: auto;
 }
-.contenido-examenes h2 {
+.contenido-examenes h2,
+.contenido-asignaturas h2 {
     color: #1e3a8a;
     font-size: 30px;
     margin-bottom: 12px;
 }
-.contenido-examenes > p {
+.contenido-examenes > p,
+.contenido-asignaturas > p {
     color: #64748b;
     margin-bottom: 30px;
     line-height: 1.6;
 }
-/* Formulario de exámenes */
-.tarjeta-examenes {
+/* Formularios de exámenes y asignaturas */
+.tarjeta-examenes,
+.tarjeta-asignaturas {
     background-color: #ffffff;
     padding: 30px;
     border-radius: 12px;
     border: 1px solid #e2e8f0;
     margin-bottom: 35px;
 }
-.tarjeta-examenes h3 {
+.tarjeta-examenes h3,
+.tarjeta-asignaturas h3 {
     color: #1e3a8a;
     margin-bottom: 20px;
 }
-#formulario-examenes {
+#formulario-examenes,
+#formulario-asignaturas {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 15px;
 }
-#formulario-examenes label {
+#formulario-examenes label,
+#formulario-asignaturas label {
     color: #334155;
     font-weight: bold;
 }
 #formulario-examenes input,
-#formulario-examenes textarea {
+#formulario-examenes select,
+#formulario-examenes textarea,
+#formulario-asignaturas input,
+#formulario-asignaturas textarea {
     width: 100%;
     padding: 12px;
     border: 1px solid #cbd5e1;
     border-radius: 6px;
     font-size: 15px;
     font-family: Arial, sans-serif;
+    background-color: #ffffff;
 }
-#formulario-examenes textarea {
+#formulario-examenes textarea,
+#formulario-asignaturas textarea {
     min-height: 100px;
     resize: vertical;
 }
-#formulario-examenes button {
+#formulario-examenes button,
+#formulario-asignaturas button {
     grid-column: 1 / -1;
     padding: 13px;
     background-color: #1e3a8a;
@@ -301,42 +315,51 @@
     cursor: pointer;
     transition: background-color 0.3s;
 }
-#formulario-examenes button:hover {
+#formulario-examenes button:hover,
+#formulario-asignaturas button:hover {
     background-color: #3b82f6;
 }
-/* Tabla de exámenes */
-.tabla-examenes {
+/* Tablas de exámenes y asignaturas */
+.tabla-examenes,
+.tabla-asignaturas {
     background-color: #ffffff;
     padding: 30px;
     border-radius: 12px;
     border: 1px solid #e2e8f0;
     overflow-x: auto;
 }
-.tabla-examenes h3 {
+.tabla-examenes h3,
+.tabla-asignaturas h3 {
     color: #1e3a8a;
     margin-bottom: 20px;
 }
-.tabla-examenes table {
+.tabla-examenes table,
+.tabla-asignaturas table {
     width: 100%;
     border-collapse: collapse;
     text-align: left;
 }
-.tabla-examenes th {
+.tabla-examenes th,
+.tabla-asignaturas th {
     background-color: #1e3a8a;
     color: #ffffff;
     padding: 15px;
 }
-.tabla-examenes td {
+.tabla-examenes td,
+.tabla-asignaturas td {
     padding: 14px;
     border-bottom: 1px solid #e2e8f0;
     color: #475569;
 }
-.tabla-examenes tr:hover {
+.tabla-examenes tr:hover,
+.tabla-asignaturas tr:hover {
     background-color: #f1f5f9;
 }
-/* Botones de exámenes */
+/* Botones de exámenes y asignaturas */
 .boton-editar-examen,
-.boton-eliminar-examen {
+.boton-eliminar-examen,
+.boton-editar-asignatura,
+.boton-eliminar-asignatura {
     color: #ffffff;
     border: none;
     padding: 9px 14px;
@@ -344,17 +367,21 @@
     cursor: pointer;
     transition: background-color 0.3s, transform 0.3s;
 }
-.boton-editar-examen {
+.boton-editar-examen,
+.boton-editar-asignatura {
     background-color: #2563eb;
 }
-.boton-editar-examen:hover {
+.boton-editar-examen:hover,
+.boton-editar-asignatura:hover {
     background-color: #1d4ed8;
     transform: translateY(-2px);
 }
-.boton-eliminar-examen {
+.boton-eliminar-examen,
+.boton-eliminar-asignatura {
     background-color: #dc2626;
 }
-.boton-eliminar-examen:hover {
+.boton-eliminar-examen:hover,
+.boton-eliminar-asignatura:hover {
     background-color: #b91c1c;
     transform: translateY(-2px);
 }
